@@ -1,0 +1,20 @@
+# Core dependencies
+pandas>=1.3
+numpy>=1.21
+scipy>=1.7
+scikit-learn>=1.0
+joblib>=1.1
+matplotlib>=3.4
+XlsxWriter>=3.0
+openpyxl>=3.0          # reading .xlsx input files
+
+# Optional: gradient-boosted trees.
+# Without it every other model family still runs; only the XGBoost and
+# stacked-ensemble families are unavailable.
+xgboost>=1.6
+
+# Optional: progress bars for the command-line path.
+tqdm>=4.62
+
+# Tkinter is part of the standard library. On Debian/Ubuntu install the
+# system package separately:  sudo apt install python3-tk

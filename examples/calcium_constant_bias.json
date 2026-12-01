@@ -1,0 +1,208 @@
+{
+  "data": {
+    "data_path": "data/Calcium.csv",
+    "analyte_name": "Calcium",
+    "unit": "mg/dL",
+    "col_sampling_time": "Kayıt Tar.",
+    "col_gender": "Cinsiyet",
+    "col_age": "Yaş",
+    "col_admission": "Servis Adı",
+    "col_result": "Kalsiyum",
+    "male_label": "Erkek",
+    "female_label": "Kadın",
+    "already_prepared": false,
+    "save_prepared_csv": false,
+    "lower_measurement_limit": 0.8,
+    "upper_measurement_limit": 20.1,
+    "age_min": 18,
+    "age_max": 0,
+    "target_population": "All",
+    "admission_filters": {
+      "icu": [
+        "YOĞUN",
+        "YOĞ.",
+        "YOG.",
+        "yoğun"
+      ],
+      "inpatient": [
+        "Servis",
+        "SERVİS",
+        "Klinik",
+        "KLİNİĞİ",
+        "KLİN",
+        "Klin",
+        "ONKO.",
+        "ONKO",
+        "PALYATİ",
+        "TRAVMA"
+      ],
+      "emergency": [
+        "ACİL",
+        "Acil",
+        "ALAN",
+        "Alan",
+        "alan",
+        "Sarı",
+        "sarı",
+        "Yeşil",
+        "yeşil",
+        "Kırmızı",
+        "kırmızı"
+      ],
+      "outpatient": [
+        "POL.",
+        "Poliklinik",
+        "POLİKLİNİĞİ",
+        "pol.",
+        "Pol.",
+        "pol",
+        "Pol",
+        "POLÜ"
+      ]
+    },
+    "results_per_day": 1000,
+    "training_ratio": 0.6
+  },
+  "preprocess": {
+    "truncations": [
+      "Kesme Yok",
+      "%1-%99",
+      "MAD",
+      "RDDg"
+    ],
+    "exclusions": [
+      "Dışlama",
+      "Winsorizasyon"
+    ],
+    "transformations": [
+      "Transformasyon Yok",
+      "Yeo-Johnson"
+    ],
+    "mad_k": 3.0,
+    "rcvg_percent": 9.294277,
+    "apply_standard_scaler": true,
+    "kurtosis_limit": 7.0,
+    "skewness_limit": 2.0,
+    "enforce_normality": true
+  },
+  "control": {
+    "movstats": [
+      "Hareketli Ortalama",
+      "Hareketli Medyan",
+      "ÜAHO"
+    ],
+    "windows": [
+      20,
+      30,
+      50
+    ],
+    "control_limit_method": "daily_extremes_percentiles",
+    "lower_percentile": 5.0,
+    "upper_percentile": 95.0,
+    "k_sigma": 3.0
+  },
+  "bias": {
+    "bias_mode": "add",
+    "tea_percent": 6.0,
+    "tea_multiple": 5.0,
+    "step_divisor": 4.0,
+    "bias_start_in_day": 150
+  },
+  "run": {
+    "models": [
+      [
+        "Geleneksel",
+        {}
+      ],
+      [
+        "Lineer",
+        {}
+      ],
+      [
+        "RidgeCV",
+        {
+          "alphas": "logspace(-4, 4, 25)"
+        }
+      ],
+      [
+        "LassoCV",
+        {
+          "alphas": "logspace(-4, 1, 20)",
+          "max_iter": 200000,
+          "tol": 0.0001,
+          "n_jobs": -1
+        }
+      ],
+      [
+        "ElasticNetCV",
+        {
+          "l1_ratio": [
+            0.2,
+            0.5,
+            0.8
+          ],
+          "n_alphas": 200,
+          "max_iter": 200000,
+          "tol": 0.0001,
+          "cv": 5,
+          "n_jobs": -1
+        }
+      ],
+      [
+        "BayesianRidge",
+        {}
+      ],
+      [
+        "Huber",
+        {
+          "epsilon": 1.35
+        }
+      ],
+      [
+        "Hgb",
+        {
+          "learning_rate": 0.1,
+          "random_state": 42
+        }
+      ],
+      [
+        "Xgboost",
+        {
+          "n_estimators": 500,
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "n_jobs": -1,
+          "random_state": 42
+        }
+      ],
+      [
+        "Stack_Ridge_Hgb_Xgb",
+        {
+          "Ridge": {
+            "alpha": 1.0
+          },
+          "Hgb": {
+            "learning_rate": 0.1,
+            "random_state": 42
+          },
+          "Xgboost": {
+            "n_estimators": 300,
+            "learning_rate": 0.05,
+            "random_state": 42,
+            "n_jobs": -1
+          },
+          "final": {
+            "alpha": 1.0
+          }
+        }
+      ]
+    ],
+    "oof_cv": 0,
+    "output_dir": "Output",
+    "save_joblib": true,
+    "save_plots": false
+  }
+}

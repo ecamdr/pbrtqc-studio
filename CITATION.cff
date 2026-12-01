@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "PBRTQC Studio"
+message: "If you use this software, please cite both the software and the article it was written for."
+type: software
+authors:
+  - family-names: "Çam"
+    given-names: "Ergin"
+repository-code: "https://github.com/ecamdr/pbrtqc-studio"
+abstract: >-
+  A desktop application for simulating patient-based real-time quality control
+  with and without covariate-based regression adjustment. It evaluates
+  truncation, out-of-limit handling, transformation, moving statistic, window
+  and regression family as one grid, introduces constant or proportional bias
+  into a held-out test set, and reports the number of patient results affected
+  before error detection.
+keywords:
+  - patient-based real-time quality control
+  - PBRTQC
+  - moving average
+  - clinical chemistry
+  - quality control
+  - regression adjustment
+license: MIT
+version: "1.0.0"
+date-released: "2026-09-09"
